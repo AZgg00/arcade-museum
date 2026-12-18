@@ -8,14 +8,15 @@
 
 请前往右侧 **[Releases（最新版本）](https://github.com/AZgg00/arcade-museum/releases/latest)** 下载：
 
-- **macOS 桌面版（推荐）**：`ArcadeMuseum-macOS-v*.dmg`（Apple Silicon + Intel 通用，拖入「应用程序」即可离线运行）
-- **macOS 压缩包**：`ArcadeMuseum-macOS-v*.zip`
-- **iPad / 全平台离线单文件**：`ArcadeMuseum-iPad-Offline-v*.html`（iPad 请用支持 JavaScript 的本地查看器如 *HTML Viewer Q* 或 *Koder* 打开）
+- **macOS 桌面安装包**：`百游博物志-macOS安装包-v*.dmg`（文件名 `ArcadeMuseum-macOS-v*.dmg`，Apple Silicon + Intel 通用，拖入「应用程序」即可离线运行）
+- **iPad / 全平台离线单文件**：`百游博物志-iPad离线单文件版-v*.html`（iPad 请用支持 JavaScript 的本地查看器如 *HTML Viewer Q* 或 *Koder* 打开）
 
 ## macOS 首次打开提示
 
-由于应用采用本地自签名，首次打开若提示“无法验证开发者”，请：  
-**右键点击「百游博物志.app」→ 选择「打开」→ 再次点「打开」** 即可永久信任运行。
+由于应用采用本地自签名，首次打开若提示“无法验证开发者”或“Apple 无法检查其是否包含恶意软件”：
+
+- **macOS 15 及以上**：先双击一次出现提示并点「完成 / 好」，再打开 **系统设置 → 隐私与安全性**，滑到底部点击 **「仍要打开」** 确认即可。
+- **macOS 13–14**：**右键点击「百游博物志.app」→ 选择「打开」→ 再次点「打开」** 即可永久信任运行。
 
 ## 后续自动更新
 
