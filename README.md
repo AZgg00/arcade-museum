@@ -2,14 +2,23 @@
 
 182 款单人 / 双人原创离线小游戏合集（含 11 款击剑同款硬核一击必杀决斗、自定义分数、iPad 多点触控与面对面 180° 翻转）。
 
-> 本仓库仅用于发布安装包与在线热更新清单，不含项目源代码。
+> `main` 分支仅存放本说明页，不含项目源码或 macOS 原生代码；`gh-pages` 分支仅存放构建后的前端静态网页资源供 iPad HTTPS 离线缓存使用。
 
-## 下载最新版本
+## iPad 在线 / 离线版（推荐，支持自动更新）
 
-请前往右侧 **[Releases（最新版本）](https://github.com/AZgg00/arcade-museum/releases/latest)** 下载：
+用 iPad **Safari** 打开：  
+**https://azgg00.github.io/arcade-museum/**
+
+1. 首次打开在 Wi-Fi 下停留约 **10 秒**，让 Service Worker 自动缓存全部游戏资源。
+2. 点击 Safari 右上角 **分享 →「添加到主屏幕」→「添加」**。
+3. 之后从桌面图标打开即为全屏独立 App：**有网自动更新到最新版，断网照常离线游玩**。
+
+## 下载安装包（Releases）
+
+请前往 **[Releases（最新版本）](https://github.com/AZgg00/arcade-museum/releases/latest)** 下载：
 
 - **macOS 桌面安装包**：`百游博物志-macOS安装包-v*.dmg`（文件名 `ArcadeMuseum-macOS-v*.dmg`，Apple Silicon + Intel 通用，拖入「应用程序」即可离线运行）
-- **iPad / 全平台离线单文件**：`百游博物志-iPad离线单文件版-v*.html`（iPad 请用支持 JavaScript 的本地查看器如 *HTML Viewer Q* 或 *Koder* 打开）
+- **iPad / 全平台离线单文件（备用）**：`百游博物志-iPad离线单文件版-v*.html`（无需联网，但不会自动更新；iPad 请用支持 JavaScript 的本地查看器如 *HTML Viewer Q* 或 *Koder* 打开）
 
 ## macOS 首次打开提示
 
@@ -18,7 +27,7 @@
 - **macOS 15 及以上**：先双击一次出现提示并点「完成 / 好」，再打开 **系统设置 → 隐私与安全性**，滑到底部点击 **「仍要打开」** 确认即可。
 - **macOS 13–14**：**右键点击「百游博物志.app」→ 选择「打开」→ 再次点「打开」** 即可永久信任运行。
 
-## 后续自动更新
+## macOS 后续自动更新
 
 打开 Mac 版后联网会自动检查更新，也可随时点击顶部菜单 **「百游博物志 → 检查更新…」(⌘U)** 一键更新游戏，**无需重装 App，不会丢失最高分与收藏**。  
 如遇网络不便，也可点击菜单 **「导入本地更新包 (.zip)…」** 导入作者分享的 `web-update-v*.zip`。
