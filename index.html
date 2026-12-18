@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="百游博物志" />
+  <meta name="theme-color" content="#18181b" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <title>百游博物志 · 198款单人/双人原创小游戏（Mac &amp; iPad）</title>
+  <link rel="stylesheet" href="./styles/hub.css?v=400" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Desktop / iPad App Header -->
+    <header class="hub-header" id="hubHeader">
+      <div class="brand-area">
+        <div class="brand-badge">198</div>
+        <div>
+          <h1 class="brand-title">百游博物志 <span class="brand-sub">MAC &amp; IPAD · 1P &amp; 2P</span></h1>
+          <p class="brand-desc">198款原创小游戏 · 新增 16 款「创意新玩法」双人 · 11 款击剑同款硬核决斗 · 90款双人（WASD vs IJKL / iPad多点触控）</p>
+        </div>
+      </div>
+
+      <div class="hub-stats" id="hubStats">
+        <div class="stat-pill"><span class="stat-val" id="statPlayed">0</span><span class="stat-lbl">已体验</span></div>
+        <div class="stat-pill"><span class="stat-val" id="statCleared">0</span><span class="stat-lbl">已通关</span></div>
+        <div class="stat-pill"><span class="stat-val" id="statFav">0</span><span class="stat-lbl">收藏</span></div>
+        <button class="btn-random btn-online-hub" id="btnOnlineHub" title="注册昵称、添加好友、查看历史总胜负比分、4位房间号异地联机">🌐 好友与联机</button>
+        <button class="btn-random btn-ipad-share" id="btnIpadShare" title="扫码安装离线独立 iPad 版">📱 安装到 iPad</button>
+        <button class="btn-random btn-2p-quick" id="btnRandom2P" title="随机开一局双人对战">👥 随机双人</button>
+        <button class="btn-random" id="btnRandom" title="随机打开一款游戏">🎲 盲盒抽一款</button>
+        <button class="btn-icon" id="btnMuteGlobal" title="静音开关">🔊</button>
+      </div>
+    </header>
+
+    <!-- Primary Mode Switch + Filter Bar -->
+    <section class="filter-bar" id="filterBar">
+      <div class="mode-strip" id="modeStrip">
+        <button class="mode-btn mode-creative" data-mode="creative">🧪 创意新玩法双人 <span class="mode-cnt" id="cntCreative">16</span></button>
+        <button class="mode-btn mode-duel-gold" data-mode="duel">⚔️ 精选硬核决斗（击剑同款手感） <span class="mode-cnt" id="cntDuel">13</span></button>
+        <button class="mode-btn active" data-mode="all">✦ 全部合集 <span class="mode-cnt" id="cntAll">198</span></button>
+        <button class="mode-btn" data-mode="2p">👥 双人同屏对战 <span class="mode-cnt" id="cnt2p">90</span></button>
+        <button class="mode-btn" data-mode="reaction">⚡ 反应力特训（单人+双人） <span class="mode-cnt" id="cntReact">52</span></button>
+        <button class="mode-btn" data-mode="1p">👤 单人精选 <span class="mode-cnt" id="cnt1p">108</span></button>
+      </div>
+      <div class="category-tabs" id="categoryTabs"></div>
+      <div class="filter-controls">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="search" id="searchInput" placeholder="搜索游戏名、双人、反应、水墨、塔防、3D..." autocomplete="off" />
+        </div>
+        <select id="styleSelect" class="style-select" aria-label="按美术风格筛选"></select>
+        <button class="filter-chip" id="btnFavOnly">★ 只看收藏</button>
+        <button class="filter-chip" id="btnRecentOnly">🕒 最近游玩</button>
+      </div>
+    </section>
+
+    <!-- Main Gallery Grid -->
+    <main class="gallery-wrap" id="galleryWrap">
+      <div class="gallery-meta">
+        <span id="galleryCount">显示 198 / 198 款游戏</span>
+        <span class="gallery-hint">双人键位：P1 用 WASD+F/空格 ｜ P2 用 IJKL+O/回车（iPad 自动启用多点触控与面对面翻转）</span>
+      </div>
+      <div class="game-grid" id="gameGrid"></div>
+    </main>
+
+    <!-- Global Incoming Invite / Online Notice Toast -->
+    <div class="online-toast hidden" id="onlineInviteToast" role="status" aria-live="polite"></div>
+
+    <!-- Online Friends, Career Record & 4-Digit Room Modal -->
+    <div class="ipad-modal-backdrop hidden" id="onlineModal" aria-hidden="true">
+      <div class="ipad-modal online-modal">
+        <div class="ipad-modal-head">
+          <h2>🌐 好友系统 · 历史总比分 · 异地房间联机</h2>
+          <button class="ipad-modal-close" id="btnCloseOnlineModal">✕</button>
+        </div>
+        <div class="online-modal-body" id="onlineModalBody"></div>
+      </div>
+    </div>
+
+    <!-- iPad QR Install Modal -->
+    <div class="ipad-modal-backdrop hidden" id="ipadModal" aria-hidden="true">
+      <div class="ipad-modal">
+        <div class="ipad-modal-head">
+          <h2>📱 安装「百游博物志」iPad 独立离线版</h2>
+          <button class="ipad-modal-close" id="btnCloseIpadModal">✕</button>
+        </div>
+        <div class="ipad-modal-body">
+          <div class="ipad-qr-box" id="ipadQrBox">正在生成二维码...</div>
+          <div class="ipad-steps">
+            <div class="ipad-url-pill" id="ipadUrlText">http://...</div>
+            <ol>
+              <li>确保 <strong>iPad 与当前 Mac 连在同一个 Wi-Fi</strong>，用 iPad 相机扫描左侧二维码（或 Safari 打开上方地址）。</li>
+              <li>在 iPad Safari 右上角点击 <strong>分享按钮 ⎙ →「添加到主屏幕」→「添加」</strong>。</li>
+              <li>从 iPad 桌面图标打开即享<strong>全屏无地址栏独立 App 体验</strong>，198 款游戏（含 16 款创意新玩法双人与 11 款精选硬核决斗）支持<strong>双人多点触控 + 面对面 180° 翻转</strong>！</li>
+            </ol>
+            <p class="ipad-tip">🌐 <strong>永久离线 + 自动更新（推荐）</strong>：用 iPad Safari 打开 <code>https://azgg00.github.io/arcade-museum/</code>，停留约 10 秒完成全部缓存后点「添加到主屏幕」，有网自动更新、断网也能玩！</p>
+            <p class="ipad-tip">💡 提示：双人游戏在键盘端 P1 为 <code>WASD</code>，P2 已全面支持 <code>I/J/K/L</code>（动作键 <code>O</code> 或 <code>回车</code>），也兼容方向键。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Viewport Active Game Stage -->
+    <section class="stage-overlay hidden" id="stageOverlay" aria-hidden="true">
+      <div class="stage-topbar" id="stageTopbar">
+        <div class="stage-left">
+          <button class="stage-btn back-btn" id="btnBackHub">← 返回合集</button>
+          <div class="stage-title-wrap">
+            <span class="stage-num" id="stageNum">#001</span>
+            <strong class="stage-title" id="stageTitle">游戏名</strong>
+            <span class="stage-style-badge" id="stageStyleBadge">风格</span>
+          </div>
+        </div>
+
+        <div class="stage-center" id="stageHudInfo"></div>
+
+        <div class="stage-right">
+          <div class="score-box">
+            <span class="score-lbl">当前</span>
+            <span class="score-val" id="stageScore">0</span>
+            <span class="score-sep">/</span>
+            <span class="score-lbl">最佳</span>
+            <span class="score-val best" id="stageBest">0</span>
+          </div>
+          <button class="stage-btn" id="btnStageTouch" title="显示/隐藏 iPad 触屏手柄">🎮 手柄</button>
+          <button class="stage-btn" id="btnStageFav" title="收藏">☆</button>
+          <button class="stage-btn" id="btnStageHelp" title="操作说明">?</button>
+          <button class="stage-btn" id="btnStageMute" title="音效开关">🔊</button>
+          <button class="stage-btn" id="btnStageRestart" title="重新开始">↻ 重开</button>
+          <button class="stage-btn" id="btnStageNext" title="随机下一款">⏭ 换一款</button>
+        </div>
+      </div>
+
+      <div class="stage-online-bar hidden" id="stageOnlineBar"></div>
+      <div class="stage-controls-toast hidden" id="stageHelpBanner"></div>
+
+      <div class="stage-body-wrap">
+        <div class="stage-viewport" id="stageViewport"></div>
+
+        <!-- Per-Game Top-Right Custom Score Corner Control -->
+        <div class="custom-score-corner" id="customScoreCorner">
+          <button type="button" class="custom-score-pill" id="btnCustomScore" title="自定义本游戏目标分数、倍率或起始分">🎯 自定义分数</button>
+
+          <div class="custom-score-panel hidden" id="customScorePanel">
+            <div class="csp-head">
+              <strong id="cspTitle">🎯 自定义分数设置</strong>
+              <button type="button" class="csp-close" id="btnCloseCsp">✕</button>
+            </div>
+
+            <div class="csp-section">
+              <label class="csp-label">🏆 获胜目标分数（达到即触发胜利，0 为不限）</label>
+              <div class="csp-chips" id="cspTargetChips">
+                <button type="button" data-val="0">不限</button>
+                <button type="button" data-val="3">3</button>
+                <button type="button" data-val="5">5</button>
+                <button type="button" data-val="10">10</button>
+                <button type="button" data-val="20">20</button>
+                <button type="button" data-val="50">50</button>
+                <button type="button" data-val="100">100</button>
+                <button type="button" data-val="500">500</button>
+              </div>
+              <input type="number" id="cspTargetInput" class="csp-input" min="0" step="1" placeholder="输入自定义目标分数..." />
+            </div>
+
+            <div class="csp-section">
+              <label class="csp-label">✖️ 得分倍率</label>
+              <div class="csp-chips" id="cspMultChips">
+                <button type="button" data-val="1">×1</button>
+                <button type="button" data-val="2">×2</button>
+                <button type="button" data-val="5">×5</button>
+                <button type="button" data-val="10">×10</button>
+              </div>
+              <input type="number" id="cspMultInput" class="csp-input" min="0.1" step="0.5" value="1" />
+            </div>
+
+            <div class="csp-section" id="csp1pOffsetRow">
+              <label class="csp-label">➕ 起始加分（底分偏移，可正可负）</label>
+              <input type="number" id="cspStartOffset" class="csp-input" step="1" value="0" />
+            </div>
+
+            <div class="csp-section hidden" id="csp2pOffsetRow">
+              <label class="csp-label">⚖️ 双人起始让分（可给 P1 / P2 提前加分）</label>
+              <div class="csp-dual-row">
+                <label>P1 起始分 <input type="number" id="cspP1Offset" class="csp-input" step="1" value="0" /></label>
+                <label>P2 起始分 <input type="number" id="cspP2Offset" class="csp-input" step="1" value="0" /></label>
+              </div>
+            </div>
+
+            <div class="csp-section csp-direct-row">
+              <label class="csp-label">✏️ 直接自定义当前分 / 最高分</label>
+              <div class="csp-inline-action">
+                <input type="number" id="cspDirectScore" class="csp-input" step="1" placeholder="输入分数..." />
+                <button type="button" class="csp-mini-btn" id="btnApplyDirectScore">设为此分</button>
+                <button type="button" class="csp-mini-btn danger" id="btnClearBest">清最高分</button>
+              </div>
+            </div>
+
+            <div class="csp-footer">
+              <button type="button" class="csp-btn-reset" id="btnResetCsp">恢复默认</button>
+              <button type="button" class="csp-btn-save" id="btnSaveCsp">✓ 保存并生效</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Target Score Reached Celebration Banner -->
+        <div class="custom-win-backdrop hidden" id="customWinBanner">
+          <div class="custom-win-card">
+            <div class="cwc-trophy">🏆</div>
+            <h3 id="cwcHeading">达成自定义目标分数！</h3>
+            <p id="cwcSub">已率先达到设定目标</p>
+            <div class="cwc-actions">
+              <button type="button" class="cwc-btn primary" id="btnCwcRestart">↻ 再来一局</button>
+              <button type="button" class="cwc-btn" id="btnCwcContinue">▶ 继续自由玩</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./core/hub.js?v=400"></script>
+</body>
+</html>
